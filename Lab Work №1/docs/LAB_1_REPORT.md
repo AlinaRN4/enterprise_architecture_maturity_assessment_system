@@ -8,7 +8,6 @@
 | **Постановка задачи** | [Ссылка на README.md](https://github.com/AlinaRN4/enterprise_architecture_maturity_assessment_system/blob/main/README.md) |
 | **Репозиторий** | [Ссылка на GitHub](https://github.com/AlinaRN4/enterprise_architecture_maturity_assessment_system) |
 | **Дата сдачи** | 02.12.2026 |
-<img width="484" height="133" alt="image" src="https://github.com/user-attachments/assets/10f248b6-34b1-4657-b878-a0830f19baa4" />
 
 
 **Тема:** Анализ предметной области и формулирование требований к программной системе.
