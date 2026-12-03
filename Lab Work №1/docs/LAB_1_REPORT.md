@@ -5,9 +5,11 @@
 | **Студент** | Нуртдинова Алина |
 | **Группа** | РИС-23-3 |
 | **Вариант** | Тема ВКР: разработка модели оценки зрелости процессов информационной безопасности ИИ-систем в здравоохранении |
-| **Постановка задачи** | <ссылка на README.md с постановкой в репозитории> |
-| **Репозиторий** | <ссылка на GitHub/GitFlic> |
-| **Дата сдачи** | <дд.мм.гггг> |
+| **Постановка задачи** | [Ссылка на README.md](https://github.com/AlinaRN4/enterprise_architecture_maturity_assessment_system/blob/main/README.md) |
+| **Репозиторий** | [Ссылка на GitHub](https://github.com/AlinaRN4/enterprise_architecture_maturity_assessment_system) |
+| **Дата сдачи** | 02.12.2026 |
+<img width="484" height="133" alt="image" src="https://github.com/user-attachments/assets/10f248b6-34b1-4657-b878-a0830f19baa4" />
+
 
 **Тема:** Анализ предметной области и формулирование требований к программной системе.
 
@@ -77,9 +79,7 @@
 
 ### Диаграмма
 
-```markdown
-![Диаграмма вариантов использования](.use-case.png)
-```
+![Диаграмма вариантов использования](https://raw.githubusercontent.com/AlinaRN4/enterprise_architecture_maturity_assessment_system/main/Lab%20Work%20%E2%84%961/docs/use-case.png)
 
 ### Описание ключевого сценария
 
