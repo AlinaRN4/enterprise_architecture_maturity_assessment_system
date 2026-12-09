@@ -40,7 +40,7 @@
 
 ### Диаграмма
 
-![System Context](./docs/c4/01-context.png)
+![System Context](Lab Work №2/docs/c4/01-context.png)
 
 
 ### Описание элементов
