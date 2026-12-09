@@ -1,0 +1,46 @@
+@startuml 03-components-api
+!include <C4/C4_Component>
+
+title Диаграмма компонентов: API Application
+
+Container(spa2, "Web SPA", "SPA, React 18 + TypeScript + Vite", "")
+ContainerDb(db2, "Database", "Database, PostgreSQL 16", "")
+ContainerDb(fs2, "Evidence Storage", "Object Storage, MinIO (S3 API)", "")
+ContainerQueue(mq2, "Message Broker", "Message Broker, RabbitMQ 3.13", "")
+System_Ext(idp2, "Корпоративный провайдер идентификации (SSO)", "")
+Container_Boundary(b, "API Application") {
+  Component(auth, "AuthMiddleware", "Middleware, FastAPI + PyJWT", "Проверяет токен и роль пользователя в каждом запросе")
+  Component(c_arch, "ArchitectureController", "Controller, FastAPI Router", "Элементы и связи. FR-02, FR-03")
+  Component(c_cat, "CatalogController", "Controller, FastAPI Router", "Каталог и выбор критериев. FR-04, FR-05")
+  Component(c_ass, "AssessmentController", "Controller, FastAPI Router", "Область, свидетельства, уровни, профиль, отчёты. FR-01, FR-06…FR-12")
+  Component(s_arch, "ArchitectureService", "Application Service, Python", "Описание элементов и связей. FR-02, FR-03")
+  Component(s_cat, "CatalogService", "Application Service, Python", "Версионируемый каталог, привязка критериев. FR-04, FR-05")
+  Component(s_ass, "AssessmentService", "Application Service, Python", "Область оценки, свидетельства, проверка. FR-01, FR-06, FR-07, FR-08")
+  Component(s_rep, "ReportService", "Application Service, Python", "Профиль, пробелы, сравнение, запрос отчёта. FR-09…FR-12")
+  Component(calc, "MaturityCalculator", "Domain Service, Python", "Шкала и правила присвоения уровня, профиль, пробелы. FR-08, FR-09, FR-10")
+  Component(repo, "Repositories", "Repository, SQLAlchemy 2.0", "Доступ к данным оценки в PostgreSQL")
+  Component(evc, "EvidenceStorageClient", "Integration, boto3", "Загрузка и чтение файлов свидетельств. FR-06")
+  Component(pub, "ReportJobPublisher", "Message Publisher, Celery / AMQP", "Публикует задачу формирования отчёта. FR-11")
+}
+
+Rel(spa2, auth, "Отправляет запросы с токеном", "HTTPS, REST/JSON")
+Rel(auth, idp2, "Проверяет токен", "HTTPS, OIDC")
+Rel(auth, c_arch, "Передаёт проверенный запрос", "in-process call")
+Rel(auth, c_cat, "Передаёт проверенный запрос", "in-process call")
+Rel(auth, c_ass, "Передаёт проверенный запрос", "in-process call")
+Rel(c_arch, s_arch, "Вызывает", "in-process call")
+Rel(c_cat, s_cat, "Вызывает", "in-process call")
+Rel(c_ass, s_ass, "Вызывает", "in-process call")
+Rel(c_ass, s_rep, "Вызывает", "in-process call")
+Rel(s_ass, calc, "Проверяет уровень по правилам", "in-process call")
+Rel(s_rep, calc, "Считает профиль и пробелы", "in-process call")
+Rel(s_arch, repo, "Читает и сохраняет", "in-process call")
+Rel(s_cat, repo, "Читает и сохраняет", "in-process call")
+Rel(s_ass, repo, "Читает и сохраняет", "in-process call")
+Rel(s_rep, repo, "Читает", "in-process call")
+Rel(s_ass, evc, "Сохраняет файл свидетельства", "in-process call")
+Rel(s_rep, pub, "Запрашивает отчёт", "in-process call")
+Rel(repo, db2, "Выполняет запросы", "SQL, TCP 5432")
+Rel(evc, fs2, "Загружает и читает файлы", "HTTPS, S3 API")
+Rel(pub, mq2, "Публикует ReportRequested", "AMQP")
+@enduml
