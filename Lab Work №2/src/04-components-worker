@@ -1,0 +1,30 @@
+@startuml 04-components-worker
+!include <C4/C4_Component>
+
+title Диаграмма компонентов: Report Worker
+
+ContainerQueue(mq3, "Message Broker", "Message Broker, RabbitMQ 3.13", "")
+ContainerDb(db3, "Database", "Database, PostgreSQL 16", "")
+ContainerDb(fs3, "Evidence Storage", "Object Storage, MinIO (S3 API)", "")
+System_Ext(mail3, "Почтовый сервер организации", "")
+Container_Boundary(b, "Report Worker") {
+  Component(w_cons, "ReportTaskConsumer", "Message Consumer, Celery task", "Принимает задачу ReportRequested. FR-11")
+  Component(w_gen, "ReportGenerationService", "Application Service, Python", "Сценарий формирования отчёта: данные, рендер, сохранение, уведомление. FR-11")
+  Component(w_repo, "ReportRepository", "Repository, SQLAlchemy 2.0", "Читает данные оценки, обновляет статус отчёта. FR-09, FR-10, FR-12")
+  Component(w_prof, "MaturityProfileBuilder", "Domain Service, Python (общая библиотека с API)", "Профиль зрелости и пробелы для отчёта. FR-09, FR-10")
+  Component(w_rend, "ReportRenderer", "Renderer, Jinja2 + WeasyPrint", "Строит отчёт в Markdown и PDF. FR-11")
+  Component(w_stor, "ReportStorageClient", "Integration, boto3", "Сохраняет готовый отчёт в хранилище. FR-11")
+  Component(w_mail, "NotificationSender", "Integration, smtplib", "Отправляет уведомление о готовности отчёта. FR-11")
+}
+
+Rel(w_cons, mq3, "Получает сообщения ReportRequested", "AMQP")
+Rel(w_cons, w_gen, "Запускает сценарий", "in-process call")
+Rel(w_gen, w_repo, "Читает данные, обновляет статус", "in-process call")
+Rel(w_gen, w_prof, "Строит профиль и пробелы", "in-process call")
+Rel(w_gen, w_rend, "Формирует документ", "in-process call")
+Rel(w_gen, w_stor, "Сохраняет отчёт", "in-process call")
+Rel(w_gen, w_mail, "Отправляет уведомление", "in-process call")
+Rel(w_repo, db3, "Выполняет запросы", "SQL, TCP 5432")
+Rel(w_stor, fs3, "Загружает файл отчёта", "HTTPS, S3 API")
+Rel(w_mail, mail3, "Отправляет письмо", "SMTP")
+@enduml
