@@ -42,7 +42,6 @@
 
 ![System Context](./docs/c4/01-context.png)
 
-Исходник: [01-context.puml](./docs/c4/01-context.puml)
 
 ### Описание элементов
 
