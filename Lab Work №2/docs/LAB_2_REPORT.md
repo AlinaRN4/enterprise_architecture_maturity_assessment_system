@@ -40,7 +40,7 @@
 
 ### Диаграмма
 
-![System Context](Lab Work №2/docs/c4/01-context.png)
+![System Context](https://github.com/AlinaRN4/enterprise_architecture_maturity_assessment_system/blob/main/Lab%20Work%20№2/docs/c4/01-context.png)
 
 
 ### Описание элементов
@@ -72,9 +72,8 @@
 
 ### Диаграмма
 
-![Containers](./docs/c4/02-containers.png)
+![Containers](https://github.com/AlinaRN4/enterprise_architecture_maturity_assessment_system/blob/main/Lab%20Work%20№2/docs/c4/02-containers.png)
 
-Исходник: [02-containers.puml](./docs/c4/02-containers.puml)
 
 ### Описание контейнеров
 
@@ -99,9 +98,9 @@
 
 ### Диаграмма
 
-![Components API](./docs/c4/03-components-api.png)
+![Components API](https://github.com/AlinaRN4/enterprise_architecture_maturity_assessment_system/blob/main/Lab%20Work%20№2/docs/c4/03-components-api.png)
 
-Исходник: [03-components-api.puml](./docs/c4/03-components-api.puml)
+
 
 ### Описание компонентов
 
@@ -130,7 +129,8 @@ Report Worker выбран как контейнер с другим стиле�
 
 ![Components Worker](./docs/c4/04-components-worker.png)
 
-Исходник: [04-components-worker.puml](./docs/c4/04-components-worker.puml)
+Исходник: [04-components-worker.puml](https://github.com/AlinaRN4/enterprise_architecture_maturity_assessment_system/blob/main/Lab%20Work%20№2/docs/c4/04-components-worker.png)
+
 
 ### Описание компонентов
 
