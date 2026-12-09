@@ -127,9 +127,7 @@ Report Worker выбран как контейнер с другим стиле�
 
 ### Диаграмма
 
-![Components Worker](./docs/c4/04-components-worker.png)
-
-Исходник: [04-components-worker.puml](https://github.com/AlinaRN4/enterprise_architecture_maturity_assessment_system/blob/main/Lab%20Work%20№2/docs/c4/04-components-worker.png)
+![Components Worker](https://github.com/AlinaRN4/enterprise_architecture_maturity_assessment_system/blob/main/Lab%20Work%20№2/docs/c4/04-components-worker.png)
 
 
 ### Описание компонентов
