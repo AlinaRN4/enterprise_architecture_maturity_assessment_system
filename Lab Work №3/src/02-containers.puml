@@ -25,4 +25,3 @@ Rel(worker, storage, "Сохраняет отчёты", "S3 API")
 Rel(api, sso, "Аутентификация", "OIDC")
 Rel(worker, mail, "Уведомления", "SMTP")
 @enduml
-

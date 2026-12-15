@@ -1,0 +1,25 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+title Компоненты контейнера API Application
+
+Container_Boundary(api, "API Application") {
+    Component(auth, "AuthMiddleware", "FastAPI + PyJWT", "Проверка токена и роли")
+    Component(controller, "AssessmentController", "FastAPI Router", "HTTP endpoint расчёта уровня")
+    Component(service, "AssessmentService", "Python", "Оркестрация UC-08")
+    Component(calculator, "MaturityCalculator", "Python", "Предметные правила зрелости")
+    Component(assessmentRepo, "AssessmentRepository", "SQLAlchemy 2.0", "Чтение оценки")
+    Component(evidenceRepo, "EvidenceRepository", "SQLAlchemy 2.0", "Получение проверенных свидетельств")
+    Component(resultRepo, "MaturityResultRepository", "SQLAlchemy 2.0", "Сохранение результата")
+    Component(storage, "EvidenceStorageClient", "boto3", "Доступ к объектным свидетельствам")
+}
+ContainerDb(db, "Database", "PostgreSQL 16", "Данные оценки")
+Rel(auth, controller, "Передаёт проверенный контекст")
+Rel(controller, service, "calculate(...)")
+Rel(service, assessmentRepo, "get_by_id(...)")
+Rel(service, evidenceRepo, "list_verified(...)")
+Rel(service, calculator, "calculate(...)")
+Rel(service, resultRepo, "save(...)")
+Rel(assessmentRepo, db, "SELECT")
+Rel(evidenceRepo, db, "SELECT")
+Rel(resultRepo, db, "INSERT / UPDATE")
+@enduml
