@@ -1,0 +1,28 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+title Контейнеры платформы оценки зрелости ИБ ИИ-систем
+
+Person(user, "Руководитель по ИБ (CISO)", "Проводит оценку зрелости")
+System_Ext(sso, "Корпоративный провайдер идентификации (SSO)", "OIDC")
+System_Ext(mail, "Почтовый сервер организации", "SMTP")
+
+System_Boundary(system, "Платформа оценки зрелости ИБ ИИ-систем") {
+    Container(spa, "Web SPA", "React 18 + TypeScript + Vite", "Интерфейс пользователя")
+    Container(api, "API Application", "Python 3.12 / FastAPI", "Бизнес-логика оценки и API")
+    Container(worker, "Report Worker", "Python 3.12 / Celery", "Фоновое формирование отчётов")
+    ContainerQueue(broker, "Message Broker", "RabbitMQ 3.13", "Очередь задач")
+    ContainerDb(db, "Database", "PostgreSQL 16", "Архитектура, критерии, оценки и результаты")
+    ContainerDb(storage, "Evidence Storage", "MinIO / S3 API", "Файлы свидетельств и отчёты")
+}
+Rel(user, spa, "Работает через", "HTTPS")
+Rel(spa, api, "REST API", "HTTPS")
+Rel(api, db, "Читает и записывает", "SQL")
+Rel(api, storage, "Сохраняет свидетельства", "S3 API")
+Rel(api, broker, "Публикует задачи отчётов", "AMQP")
+Rel(worker, broker, "Получает задачи", "AMQP")
+Rel(worker, db, "Читает результаты", "SQL")
+Rel(worker, storage, "Сохраняет отчёты", "S3 API")
+Rel(api, sso, "Аутентификация", "OIDC")
+Rel(worker, mail, "Уведомления", "SMTP")
+@enduml
+
