@@ -1,0 +1,62 @@
+@startuml
+title UC-08 [FR-08] Определить уровень зрелости
+
+actor "Руководитель по ИБ\n(SH-02)" as User
+participant "Web SPA" as SPA
+participant "AssessmentController" as Controller
+participant "AssessmentService" as Service
+participant "AssessmentRepository" as AssessmentRepo
+participant "EvidenceRepository" as EvidenceRepo
+participant "MaturityCalculator" as Calculator
+participant "MaturityResultRepository" as ResultRepo
+database "PostgreSQL\n(Database)" as DB
+
+User -> SPA: Нажать «Рассчитать уровень»
+SPA -> Controller: POST /assessments/{assessment_id}/criteria/{criterion_id}/calculate\n(assessment_id, criterion_id, reviewer_id)
+activate Controller
+Controller -> Service: calculate(assessment_id, criterion_id, reviewer_id)
+activate Service
+
+Service -> AssessmentRepo: get_by_id(assessment_id)
+activate AssessmentRepo
+AssessmentRepo -> DB: SELECT assessment WHERE id = assessment_id
+DB --> AssessmentRepo: assessment или пусто
+AssessmentRepo --> Service: Assessment | None
+deactivate AssessmentRepo
+
+alt Оценка не найдена
+    Service --> Controller: AssessmentNotFound(assessment_id)
+    Controller --> SPA: HTTP 404 {code, message}
+else Оценка найдена
+    Service -> EvidenceRepo: list_verified(assessment_id, criterion_id)
+    activate EvidenceRepo
+    EvidenceRepo -> DB: SELECT evidence + review\nWHERE status IN (ACCEPTED, PARTIALLY_ACCEPTED)
+    DB --> EvidenceRepo: список проверенных свидетельств
+    EvidenceRepo --> Service: verified_evidence[]
+    deactivate EvidenceRepo
+
+    Service -> Calculator: calculate(verified_signals, total_signals)
+    activate Calculator
+    alt Свидетельств недостаточно
+        Calculator --> Service: InsufficientEvidence
+        deactivate Calculator
+        Service --> Controller: AssessmentOutcome(status=INSUFFICIENT_EVIDENCE)
+        Controller --> SPA: HTTP 200 {status, maturity_level: null}
+    else Достаточно подтверждений
+        Calculator --> Service: maturity_level, rationale
+        deactivate Calculator
+        Service -> ResultRepo: save(assessment_id, criterion_id,\nlevel, rationale, reviewer_id)
+        activate ResultRepo
+        ResultRepo -> DB: INSERT/UPDATE maturity_result
+        DB --> ResultRepo: сохранённая запись
+        ResultRepo --> Service: MaturityResult
+        deactivate ResultRepo
+        Service --> Controller: AssessmentOutcome(status=COMPLETED, result)
+        Controller --> SPA: HTTP 200 {status, maturity_level, rationale}
+    end
+end
+
+deactivate Service
+deactivate Controller
+SPA --> User: Показать результат расчёта
+@enduml
