@@ -8,7 +8,7 @@
 | **Группа** | РИС-23-3 |
 | **Вариант** | Тема ВКР: разработка модели оценки зрелости процессов информационной безопасности ИИ-систем в здравоохранении |
 | **Ссылка на ЛР №1** | [ссылка на README ЛР №1](https://github.com/AlinaRN4/enterprise_architecture_maturity_assessment_system/blob/main/Lab%20Work%20№1/docs/LAB_1_REPORT.md) |
-| **Репозиторий** | [ссылка на GitHub/GitFlic](https://github.com/AlinaRN4/enterprise_architecture_maturity_assessment_system)|
+| **Репозиторий** | [ссылка на GitHub](https://github.com/AlinaRN4/enterprise_architecture_maturity_assessment_system)|
 | **Инструмент диаграмм** | C4-PlantUML |
 
 **Тема:** Использование нотации C4 model для проектирования архитектуры программной системы.
